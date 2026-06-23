@@ -124,8 +124,8 @@ def _veg_tau_k(evt_da, veg_params_csv):
         raise ValueError(f"EVT classes not in {veg_params_csv}: {missing}")
 
     flat = pd.Series(evt_arr.ravel())
-    tau = flat.map(df["tau"]).values.reshape(evt_arr.shape)
-    k = flat.map(df["k"]).values.reshape(evt_arr.shape)
+    tau = flat.map(df["tau"]).values.reshape(evt_arr.shape).copy()
+    k = flat.map(df["k"]).values.reshape(evt_arr.shape).copy()
     tau[nodata_mask] = 1.0
     k[nodata_mask] = 0.0
     return tau, k
