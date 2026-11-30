@@ -4,7 +4,6 @@ channels:
 dependencies:
   - cfgrib
   - clang_osx-64
-  - coloredlogs
   - cython
   - dateparser
   - gdal<3.14

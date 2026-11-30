@@ -3,7 +3,6 @@ channels:
   - conda-forge
 dependencies:
   - cfgrib
-  - coloredlogs
   - cython
   - dateparser
   - gdal<3.14
