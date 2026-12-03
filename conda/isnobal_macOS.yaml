@@ -9,6 +9,7 @@ dependencies:
   - gdal<3.14
   - hdf5plugin
   - ipykernel
+  - icechunk<3
   - libgdal-grib
   - libgdal-netcdf
   - llvm-openmp
