@@ -4,12 +4,12 @@ channels:
 dependencies:
   - cfgrib
   - clang_osx-64
-  - coloredlogs
   - cython
   - dateparser
   - gdal<3.14
   - hdf5plugin
   - ipykernel
+  - icechunk<3
   - libgdal-grib
   - libgdal-netcdf
   - llvm-openmp

@@ -3,11 +3,11 @@ channels:
   - conda-forge
 dependencies:
   - cfgrib
-  - coloredlogs
   - cython
   - dateparser
   - gdal<3.14
   - hdf5plugin
+  - icechunk<3
   - ipykernel
   - libgdal-grib
   - libgdal-netcdf
