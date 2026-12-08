@@ -4,7 +4,7 @@ name: deploy-docs
 
 on:
   push:
-    branches: [main, docs-quickstart]
+    branches: [main]
     paths:
       - "docs/**"
       - ".github/workflows/deploy-docs.yml"
