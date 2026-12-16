@@ -71,6 +71,7 @@ def _clip_raster(src, dst, crs, extents, cell_size, resample="near"):
             xRes=cell_size, yRes=cell_size,
             resampleAlg=resample,
             targetAlignedPixels=True,
+            transformerOptions=["ONLY_BEST=YES"],
         ),
     )
     if result is None:

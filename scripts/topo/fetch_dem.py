@@ -123,6 +123,7 @@ def build_dem(tile_files, epsg, cell_size, output_dir):
             resampleAlg="cubicspline",
             targetAlignedPixels=True,
             creationOptions=["TILED=YES", "COMPRESS=LZW", "BIGTIFF=IF_SAFER"],
+            transformerOptions=["ONLY_BEST=YES"],
         ),
     )
     if result is None:

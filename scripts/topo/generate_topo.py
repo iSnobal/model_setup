@@ -32,7 +32,7 @@ def main():
             "  generate_topo.py (-huc HUC_ID | -n NAME | -s POLY) -o DIR\n"
             "                   [-res METERS] [-level {2,4,6,8,10,12}] [-e EPSG]\n"
             "                   [--landfire-dir DIR] [--veg-params-csv CSV | --veg-dir DIR]\n"
-            "                   [--download-dem-tiles]"
+            "                   [--download-dem-tiles | -dem DEM_FILE]"
         ),
         epilog=__doc__,
     )
@@ -50,8 +50,12 @@ def main():
                         help="Override auto-detected UTM EPSG")
     parser.add_argument("--landfire-dir", default=str(btopo.LANDFIRE_DIR_DEFAULT), metavar="DIR")
     parser.add_argument("--veg-params-csv", default=str(btopo.VEG_PARAMS_CSV_DEFAULT), metavar="CSV")
-    parser.add_argument("--download-dem-tiles", action="store_true",
+    dem_src = parser.add_mutually_exclusive_group()
+    dem_src.add_argument("--download-dem-tiles", action="store_true",
                         help="Download DEM tiles to disk before warping (use for SLURM/offline)")
+    dem_src.add_argument("-dem", "--dem-file", metavar="DEM_FILE",
+                        help="Pre-downloaded DEM GeoTIFF, skips TNM fetch/mosaic. "
+                             "Any CRS/resolution; it is clipped and reprojected during topo build.")
     expected = ", ".join(fname for fname, _ in btopo.VEG_DIR_FILES.values())
     parser.add_argument("--veg-dir", default=None, metavar="DIR",
                         help=f"Directory of user-derived vegetation rasters, overrides "
@@ -104,13 +108,19 @@ def main():
     print(f"  EPSG      : {utm_epsg}")
 
     print("\n[2/3] Building DEM...")
-    if args.download_dem_tiles:
-        tile_files = fd.download_dem_tiles(bbox_wgs84, output_dir)
+    if args.dem_file:
+        dem_file = Path(args.dem_file).resolve()
+        if not dem_file.exists():
+            sys.exit(f"DEM file not found: {dem_file}")
+        print(f"  Using pre-downloaded DEM: {dem_file}")
     else:
-        tile_files = fd.stream_dem_tiles(bbox_wgs84)
+        if args.download_dem_tiles:
+            tile_files = fd.download_dem_tiles(bbox_wgs84, output_dir)
+        else:
+            tile_files = fd.stream_dem_tiles(bbox_wgs84)
 
-    dem_file = fd.build_dem(tile_files, utm_epsg, args.cell_size, output_dir)
-    print(f"  DEM: {dem_file}")
+        dem_file = fd.build_dem(tile_files, utm_epsg, args.cell_size, output_dir)
+        print(f"  DEM: {dem_file}")
 
     with open(output_dir / "basin.env", "a", encoding="utf-8") as f:
         f.write(f'BASIN_DEM="{dem_file}"\n')
