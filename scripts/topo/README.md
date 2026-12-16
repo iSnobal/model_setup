@@ -18,7 +18,7 @@ Two options are supported:
 ### Option A — LANDFIRE 1.4.0 (default)
 
 Download the **LF 1.4.0 EVT** and **LF 1.4.0 EVH** products for CONUS from
-a *to-be-staged* repository and organize as follows:
+this Zenodo repository (https://zenodo.org/records/24024667) and make sure it is organized as follows:
 
 ```
 <landfire-dir>/
@@ -51,8 +51,10 @@ required GeoTIFFs in a directory and pass in with `--veg-dir`:
 ```
 
 All four files must cover the basin extent and be in a CRS that GDAL can reproject.
-LANDFIRE is not required when using this option. Circumventing type and height is 
+LANDFIRE is not required when using this option. Circumventing type and height is
 also possible (needed only in default generation of tau and k), but not yet tested.
+
+*NB: alternative basin_setup using an LAI-based approach to derive vegetation parameters is located here: https://github.com/otto-lang/Basin_setup_LAI/tree/main. Efforts to harmonize into a single automated set-up path are underway.*
 
 ## Quick start
 
