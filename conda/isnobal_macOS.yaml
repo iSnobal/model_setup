@@ -1,39 +1,32 @@
 name: isnobal
 channels:
-- conda-forge
+  - conda-forge
 dependencies:
-- beautifulsoup4
-- cfgrib
-- cftime=1.5.2
-- clang_osx-64
-- coloredlogs
-- cython
-- dateparser=0.7.2
-- gdal=3.11
-- libgdal-grib=3.11
-- libgdal-netcdf=3.11
-- llvm-openmp
-- make
-- netCDF4
-- numexpr<2.10
-- numpy<1.23
-- openmpi=4
-- pandas<1.4
-- parallel
-- pip
-- progressbar2
-- pykrige>1.5
-- pytest
-- python=3.9
-- pytz
-- pyyaml
-- regex<2021
-- scipy<1.12
-- siphon
-- urllib3
-- utm==0.5
-- xarray<2023
-- pip:
-    - inicheck
-    - spatialnc
-    - git+https://github.com/iSnobal/awsm.git@20260520
+  - cfgrib
+  - clang_osx-64
+  - cython
+  - dateparser
+  - gdal<3.14
+  - hdf5plugin
+  - ipykernel
+  - icechunk<3
+  - libgdal-grib
+  - libgdal-netcdf
+  - llvm-openmp
+  - netcdf4
+  - numexpr
+  - numpy<3
+  - pandas<4
+  - pip
+  - progressbar2
+  - python<3.15
+  - pykrige
+  - pytz
+  - pyyaml
+  - requests
+  - scipy<2
+  - setuptools
+  - utm
+  - xarray<2027
+  - pip:
+      - m3w-inicheck==0.3.0
