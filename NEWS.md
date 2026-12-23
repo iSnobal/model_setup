@@ -3,6 +3,102 @@
 Highlights model component changes per release. This is not a comprehensive list
 and each linked release note should be consulted for a full list of changes.
 
+## 20261218
+
+### AWSM
+
+Major changes:
+
+* Add Zarr (Icechunk) as output format for PySnobal in [#48](https://github.com/iSnobal/awsm/pull/48)
+* Clean up the command line interface and support runs shorter than one day in [#49](https://github.com/iSnobal/awsm/pull/49)
+* Use the SMRF compression settings for the NetCDF output and write with multiple cores in [#47](https://github.com/iSnobal/awsm/pull/47)
+* Write the log file to `awsm.log` in the run folder in [#49](https://github.com/iSnobal/awsm/pull/49)
+* Remove outdated docs and scripts in [#50](https://github.com/iSnobal/awsm/pull/50)
+
+#### Breaking changes
+
+Renamed command line option. The short version `-sd` is unchanged.
+
+```text
+--start_date -> --single_day
+```
+
+#### New ini file parameters
+
+```text
+[files]
+init_type: zarr_out (new option)
+
+[awsm system]
+output_format: netcdf|zarr
+zarr_store: pysnobal.zarr (Default)
+```
+
+#### Release notes
+
+<https://github.com/iSnobal/awsm/releases/tag/20261218>
+
+### SMRF
+
+* Switch NetCDF output to the faster `blosc_zstd` compression with multi-core support in [#93](https://github.com/iSnobal/smrf/pull/93)
+* Keep output files open for the whole run to reduce the number of small writes in [#93](https://github.com/iSnobal/smrf/pull/93)
+* HRRR - Skip loading the first forecast hour when all variables come from the sixth hour in [#92](https://github.com/iSnobal/smrf/pull/92)
+
+#### Release notes
+
+<https://github.com/iSnobal/smrf/releases/tag/20261218>
+
+### PySnobal
+
+_None_
+
+### TopoCalc
+
+_None_
+
+## 20261124
+
+Upgrades all components to Python 3.14 and NumPy 2.
+
+### Breaking changes
+
+AWSM and SMRF require Python 3.14 or later. Existing conda environments need to be re-created.
+
+### AWSM
+
+* Upgrade to Python 3.14 and update test "gold" files in [#44](https://github.com/iSnobal/awsm/pull/44)
+
+#### Release notes
+
+<https://github.com/iSnobal/awsm/releases/tag/20261124>
+
+### SMRF
+
+* Upgrade to Python 3.14 and all dependent libraries in [#87](https://github.com/iSnobal/smrf/pull/87)
+* Update to Pandas 3.1 and speed up HRRR loading and gridded interpolation in [#89](https://github.com/iSnobal/smrf/pull/89)
+* Integrate the needed parts of the `spatialnc` library and remove it as dependency in [#86](https://github.com/iSnobal/smrf/pull/86)
+
+#### Release notes
+
+<https://github.com/iSnobal/smrf/releases/tag/20261124>
+
+### PySnobal
+
+* Upgrade to NumPy 2 in [#23](https://github.com/iSnobal/pysnobal/pull/23)
+* Improve error messages and show where the error occurred in [#22](https://github.com/iSnobal/pysnobal/pull/22)
+
+#### Release notes
+
+<https://github.com/iSnobal/pysnobal/releases/tag/20261124>
+
+### TopoCalc
+
+* Upgrade to Python 3.14
+
+#### Release notes
+
+<https://github.com/iSnobal/topocalc/releases/tag/20261124>
+
 ## 20261022
 
 ### AWSM
