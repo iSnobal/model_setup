@@ -1,0 +1,15 @@
+name: model_setup
+channels:
+  - conda-forge
+dependencies:
+  - folium
+  - gdal
+  - ipykernel
+  - libgdal-netcdf
+  - matplotlib-base
+  - netcdf4
+  - pip
+  - pytest
+  - python
+  - sentinelhub
+
