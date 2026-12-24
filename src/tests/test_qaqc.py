@@ -1,4 +1,5 @@
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -22,7 +23,7 @@ def test_writes_all_qaqc_plots(tmp_path: Path):
         veg_k,
         veg_tau,
     )
-    write_lai_qaqc_plots(tmp_path / "qaqc", lai, lai)
+    write_lai_qaqc_plots(tmp_path / "qaqc", lai, lai, -999)
 
     expected = {
         "vegetation_height.png",
@@ -36,3 +37,19 @@ def test_writes_all_qaqc_plots(tmp_path: Path):
         "nlcd_classes.png",
     }
     assert {path.name for path in (tmp_path / "qaqc").iterdir()} == expected
+
+
+def test_masks_lai_nodata_for_plotting(tmp_path: Path):
+    """
+    Replace LAI nodata with NaN in plot arrays.
+    """
+    lai = np.array([[1, -999]], dtype=np.float32)
+
+    with patch("model_setup.qaqc._write_map") as write_map:
+        write_lai_qaqc_plots(tmp_path / "qaqc", lai, lai, -999)
+
+    for call in write_map.call_args_list:
+        plotted = call.args[1]
+        assert np.isnan(plotted[0, 1])
+
+    assert lai[0, 1] == -999

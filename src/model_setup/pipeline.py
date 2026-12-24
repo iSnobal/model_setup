@@ -65,6 +65,7 @@ def run(config: RunConfig) -> None:
         config.qaqc_dir,
         lai_alignment.before_fill,
         lai_alignment.after_fill,
+        lai_alignment.nodata,
     )
     lai_alignment.validate()
     lai = lai_alignment.after_fill

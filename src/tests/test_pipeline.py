@@ -197,6 +197,7 @@ def test_writes_lai_qaqc_before_validation(
         run_config.qaqc_dir,
         invalid_alignment.before_fill,
         invalid_alignment.after_fill,
+        invalid_alignment.nodata,
     )
 
 
@@ -224,6 +225,7 @@ def test_writes_qaqc_plots(pipeline_mocks: dict):
         pipeline_mocks["run_config"].qaqc_dir,
         lai_alignment.before_fill,
         lai_alignment.after_fill,
+        lai_alignment.nodata,
     )
     pipeline_mocks["write_qaqc"].assert_called_once_with(
         pipeline_mocks["run_config"].qaqc_dir,
