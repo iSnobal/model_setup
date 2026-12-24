@@ -12,7 +12,7 @@ class VegetationHeightConfig:
 
     file: Path
     resampling: str
-    max_vegetation_height: float
+    max_height: float
 
     @classmethod
     def from_reader(
@@ -27,7 +27,5 @@ class VegetationHeightConfig:
         return cls(
             file=reader.path(section, "file"),
             resampling=reader.string(section, "resampling"),
-            max_vegetation_height=reader.number(
-                section, "max_vegetation_height"
-            ),
+            max_height=reader.number(section, "max_height"),
         )

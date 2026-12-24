@@ -13,7 +13,7 @@ def test_reads_vegetation_height_config(config_fixture: Path):
     assert config is not None
     assert config.file == Path("veg_height.tif")
     assert config.resampling == "cubic"
-    assert config.max_vegetation_height == 30.0
+    assert config.max_height == 30.0
 
 
 def test_returns_none_without_section(
@@ -26,7 +26,7 @@ def test_returns_none_without_section(
         "[vegetation_height]\n"
         "file = veg_height.tif\n"
         "resampling = cubic\n"
-        "max_vegetation_height = 30.0\n\n",
+        "max_height = 30.0\n\n",
         "",
     )
 

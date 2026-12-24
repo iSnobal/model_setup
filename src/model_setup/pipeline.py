@@ -31,14 +31,14 @@ def run(config: RunConfig) -> None:
     if config.vegetation_height is None:
         logger.info("Reading vegetation height from topo.nc")
         vegetation_height = topo_reader.vegetation_height()
-        max_vegetation_height = None
+        max_height = None
     else:
         logger.info("Aligning vegetation height")
         vegetation_height = aligner.align_vegetation_height(
             config.vegetation_height.file,
             config.vegetation_height.resampling,
         )
-        max_vegetation_height = config.vegetation_height.max_vegetation_height
+        max_height = config.vegetation_height.max_height
 
     if config.nlcd is None:
         logger.info("Reading NLCD from topo.nc")
@@ -74,7 +74,7 @@ def run(config: RunConfig) -> None:
         lai,
         vegetation_height,
         nlcd,
-        max_vegetation_height,
+        max_height,
     )
 
     logger.info("Writing QA/QC plots")

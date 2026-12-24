@@ -39,7 +39,7 @@ Optional. When omitted it is assumed that the topo contains the `veg_height` att
 
 - `file`: Source vegetation-height raster.
 - `resampling`: GDAL resampling method used to align the raster.
-- `max_vegetation_height`: Heights above this value are capped at this limit
+- `max_height`: Heights above this value are capped at this limit
   for the canopy calculation.
 
 ### `[nlcd]`
@@ -119,7 +119,7 @@ file = /data/iSnobal/model_setup/topo.nc
 [vegetation_height]
 file = /data/iSnobal/model_setup/Forest_height_2019_NAM_masked.tif
 resampling = cubic
-max_vegetation_height = 30.0
+max_height = 30.0
 
 [nlcd]
 file = /data/iSnobal/model_setup/NLCD_LndCov_2025.tif

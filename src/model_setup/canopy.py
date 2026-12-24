@@ -47,7 +47,7 @@ class CanopyParameters:
         lai: NDArray[np.float32],
         vegetation_height: NDArray[np.float32],
         nlcd: NDArray[np.uint8],
-        max_vegetation_height: float | None,
+        max_height: float | None,
     ) -> tuple[NDArray[np.float32], NDArray[np.float32]]:
         """
         Calculate ``veg_k`` and ``veg_tau`` from aligned canopy inputs.
@@ -60,7 +60,7 @@ class CanopyParameters:
             Vegetation height in meters on the topo grid.
         nlcd
             NLCD land-cover classes on the topo grid.
-        max_vegetation_height
+        max_height
             Maximum vegetation height retained in the LAI calculation, if set.
 
         Returns
@@ -73,8 +73,8 @@ class CanopyParameters:
 
         # Avoid non-positive LAI in the logarithm and cap implausible heights.
         lai_values[lai_values <= 0] = LAI_FLOOR
-        if max_vegetation_height is not None:
-            height_values = np.minimum(height_values, max_vegetation_height)
+        if max_height is not None:
+            height_values = np.minimum(height_values, max_height)
 
         # LAI-derived tau represents diffuse and thermal transmission.
         tau_lai = 1 - (0.29 * np.log(lai_values) + 0.55)

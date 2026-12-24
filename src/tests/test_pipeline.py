@@ -15,7 +15,7 @@ def _assert_canopy_call(
     pipeline_mocks: dict,
     vegetation_height: np.ndarray,
     nlcd: np.ndarray,
-    max_vegetation_height: float | None,
+    max_height: float | None,
 ) -> None:
     """
     Assert canopy inputs while comparing NumPy arrays safely.
@@ -29,7 +29,7 @@ def _assert_canopy_call(
     )
     np.testing.assert_array_equal(actual_height, vegetation_height)
     np.testing.assert_array_equal(actual_nlcd, nlcd)
-    assert actual_max_height == max_vegetation_height
+    assert actual_max_height == max_height
 
 
 @pytest.fixture
@@ -210,7 +210,7 @@ def test_calculates_canopy_parameters(pipeline_mocks: dict):
         pipeline_mocks,
         arrays["vegetation_height"],
         arrays["nlcd"],
-        pipeline_mocks["run_config"].vegetation_height.max_vegetation_height,
+        pipeline_mocks["run_config"].vegetation_height.max_height,
     )
 
 

@@ -15,7 +15,7 @@ def test_loads_run_config(config_fixture: Path):
     assert config.sentinel_hub is not None
     assert config.sentinel_hub.time_interval == ("2025-08-17", "2025-11-02")
     assert config.vegetation_height.resampling == "cubic"
-    assert config.vegetation_height.max_vegetation_height == 30.0
+    assert config.vegetation_height.max_height == 30.0
     assert config.nlcd.resampling == "mode"
     assert config.lai.fill_search_distance == 2
     assert config.qaqc_dir == Path("qaqc")
